@@ -12,7 +12,7 @@ html,body{
   background:black;
   color:white;
   font-family:system-ui,Segoe UI,Roboto,Arial;
-  overflow:auto; /* CLAVE PARA CELULAR */
+  overflow:auto;
   user-select:none;
 }
 
@@ -22,17 +22,13 @@ html,body{
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:flex-start;
   text-align:center;
   padding-top:20px;
 }
 
 h1{color:#ff6fae;font-size:32px;margin:0}
-h2{color:#ff9fcf;margin:10px 0 10px;font-size:20px}
-h3,h4,h5{
-  margin:5px 15px;
-  font-weight:normal;
-}
+h2{color:#ff9fcf;margin:10px 0;font-size:20px}
+h3,h4,h5{margin:5px 15px;font-weight:normal}
 
 .gallery{
   display:grid;
@@ -43,30 +39,18 @@ h3,h4,h5{
   max-width:500px;
 }
 
-/* CONTENEDOR DE FOTO */
 .photo{
-  width:100%;
   height:130px;
   border-radius:16px;
   border:4px solid #ff6fae;
   box-shadow:0 0 18px rgba(255,111,174,.7);
   background:#111;
-  position:relative;
-  overflow:hidden;
-  cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
 }
 
-/* TEXTO "TOCÁ" */
-.photo span{
-  font-size:12px;
-  color:#ff9fcf;
-  opacity:.85;
-}
-
-/* IMAGEN OCULTA */
+.photo span{color:#ff9fcf;font-size:12px}
 .photo img{
   width:100%;
   height:100%;
@@ -75,25 +59,18 @@ h3,h4,h5{
   transform:scale(1.2);
   transition:.6s;
 }
-
-/* IMAGEN MOSTRADA */
 .photo.show img{
   opacity:1;
   transform:scale(1);
 }
-.photo.show span{
-  display:none;
-}
+.photo.show span{display:none}
 
-/* TEXTO INSTRUCTIVO */
 .hint{
   margin:15px 10px 30px;
   font-size:14px;
   color:#ccc;
-  opacity:.85;
 }
 
-/* LLUVIA */
 .drop{
   position:absolute;
   top:-10vh;
@@ -101,12 +78,10 @@ h3,h4,h5{
   animation:fall linear forwards;
   z-index:10;
 }
-
 @keyframes fall{
   to{transform:translateY(120vh) rotate(720deg)}
 }
 
-/* MENSAJE SECRETO */
 .secret{
   position:fixed;
   inset:0;
@@ -129,7 +104,6 @@ h3,h4,h5{
   font-size:18px;
   line-height:1.6;
   color:#ff9fcf;
-  max-width:600px;
 }
 </style>
 </head>
@@ -141,7 +115,7 @@ h3,h4,h5{
   <h2>FELIZZZZ CUMPLE SOFETEEEE</h2>
   <h3>Cada foto es un lindo recuerdo con sofu peri</h3>
   <h4>Te amo sos mi persona favorita 🤍</h4>
-  <h5>Perdón por mis boludeces, estoy cambiando y mejorando para vos</h5>
+  <h5>Estoy cambiando y mejorando para vos</h5>
 
   <div class="gallery">
     <div class="photo"><span>Tocá 🤍</span><img src="foto1.jpg"></div>
@@ -165,8 +139,8 @@ h3,h4,h5{
   </div>
 
   <div class="hint">
-    Tocá cada foto para descubrirla 🤍<br>
-    Mantener presionado para ver el mensaje
+    Tocá cada foto 🤍<br>
+    Mantené presionado el fondo para ver el mensaje
   </div>
 </div>
 
@@ -181,20 +155,14 @@ h3,h4,h5{
 <script>
 /* REVELAR FOTOS */
 document.querySelectorAll(".photo").forEach(p=>{
-  p.addEventListener("click",()=>{
-    p.classList.add("show");
-  });
+  p.addEventListener("click",()=>p.classList.add("show"));
 });
 
-/* BLOQUEOS */
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>e.preventDefault());
-
+/* LLUVIA */
 const stage=document.getElementById("stage");
 const secret=document.getElementById("secret");
 const flowers=["🌸","🌺","🌷","🌹","💐"];
 
-/* LLUVIA DE FLORES */
 setInterval(()=>{
   const d=document.createElement("div");
   d.className="drop";
@@ -206,23 +174,16 @@ setInterval(()=>{
   setTimeout(()=>d.remove(),15000);
 },160);
 
-/* MENSAJE SECRETO */
+/* MENSAJE SECRETO SOLO EN FONDO */
 let timer;
-function startSecret(e){
-  e.preventDefault();
+stage.addEventListener("touchstart",()=>{
   timer=setTimeout(()=>secret.classList.add("show"),3000);
-}
-function stopSecret(){
-  clearTimeout(timer);
-}
-
-document.body.addEventListener("touchstart",startSecret,{passive:false});
-document.body.addEventListener("touchend",stopSecret);
-document.body.addEventListener("mousedown",startSecret);
-document.body.addEventListener("mouseup",stopSecret);
+});
+stage.addEventListener("touchend",()=>clearTimeout(timer));
 
 secret.addEventListener("click",()=>secret.classList.remove("show"));
 </script>
 
 </body>
 </html>
+
